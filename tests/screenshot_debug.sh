@@ -39,7 +39,7 @@ if [ -z "${DEV_TOOLS:-}" ]; then
 fi
 # shellcheck source=/dev/null
 . "$DEV_TOOLS/game_window.sh"
-GAME_FOLDER="${DAYLIGHT_GAME:-/var/mnt/data/Jeux - Installations/World of Warcraft/_forever_}"
+GAME_FOLDER="${DAYLIGHT_GAME:-/var/mnt/Jeux/Jeux - Installations/World of Warcraft/_forever_}"
 SAVED_VARIABLES="$GAME_FOLDER/WTF/Account/129527646#1/SavedVariables/GamepadReticleCustomizer.lua"
 OUTPUT_FOLDER="${1:-$HOME/Documents/Coding/WoW/Reports/screenshots/$(date +%Y-%m-%d) reticle customizer}"
 START_KEYS="ctrl+alt+shift+c"          # Debug.lua's START_KEY
