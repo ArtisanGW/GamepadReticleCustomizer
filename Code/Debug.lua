@@ -607,10 +607,7 @@ end
 Debug.INTERACTION_RECORDS_KEPT = 20
 local interactionProbe
 -- A value the game hides from addons (a secret value) counts as unknown.
-local function readable(value)
-    if type(issecretvalue) == "function" and issecretvalue(value) then return nil end
-    return value
-end
+local readable = addon.Readable   -- Target.lua
 local function recordInteractionIcon()
     if type(SetUnitCursorTexture) ~= "function" then return end
     if not interactionProbe then
