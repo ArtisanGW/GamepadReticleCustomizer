@@ -3,7 +3,7 @@
 # each of its steps, then builds a comparison of the reticle's looks.
 #
 #   tests/screenshot_debug.sh [output folder]
-#   default folder: ~/Documents/Coding/WoW/Reports/screenshots/<date> reticle customizer
+#   default folder: WoW/Reports/screenshots/<date> reticle customizer
 #
 # Needs WoW running with GamepadReticleCustomizer and its Debug.lua loaded, the
 # controller UI on (the reticle only shows then), friendly players near you
@@ -41,7 +41,8 @@ fi
 . "$DEV_TOOLS/game_window.sh"
 GAME_FOLDER="${DAYLIGHT_GAME:-/var/mnt/Jeux/Jeux - Installations/World of Warcraft/_forever_}"
 SAVED_VARIABLES="$GAME_FOLDER/WTF/Account/129527646#1/SavedVariables/GamepadReticleCustomizer.lua"
-OUTPUT_FOLDER="${1:-$HOME/Documents/Coding/WoW/Reports/screenshots/$(date +%Y-%m-%d) reticle customizer}"
+WOW_FOLDER="$(cd "$(dirname "$0")" && while [ ! -d External ] && [ "$PWD" != / ]; do cd ..; done; pwd)"
+OUTPUT_FOLDER="${1:-$WOW_FOLDER/Reports/screenshots/$(date +%Y-%m-%d) reticle customizer}"
 START_KEYS="ctrl+alt+shift+c"          # Debug.lua's START_KEY
 TARGET_KEYS="ctrl+alt+shift+y"         # Debug.lua's TARGET_KEY
 TARGET_ENEMY_KEYS="ctrl+alt+shift+z"   # Debug.lua's TARGET_ENEMY_KEY

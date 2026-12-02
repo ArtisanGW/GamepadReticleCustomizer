@@ -4,7 +4,7 @@
 # shoots each step.
 #
 #   tests/screenshot_showcase.sh [output folder]
-#   default folder: ~/Documents/Coding/WoW/Screenshots/<date> showcase
+#   default folder: WoW/Screenshots/<date> showcase
 #
 # Needs WoW running with GamepadReticleCustomizer (its Showcase.lua loaded) and
 # Gamepad Reticle On Target, the controller UI on, out of combat, standing in a
@@ -26,7 +26,8 @@ if [ -z "${DEV_TOOLS:-}" ]; then
 fi
 # shellcheck source=/dev/null
 . "$DEV_TOOLS/game_window.sh"
-OUTPUT_FOLDER="${1:-$HOME/Documents/Coding/WoW/Screenshots/$(date +%Y-%m-%d) showcase}"
+WOW_FOLDER="$(cd "$(dirname "$0")" && while [ ! -d External ] && [ "$PWD" != / ]; do cd ..; done; pwd)"
+OUTPUT_FOLDER="${1:-$WOW_FOLDER/Screenshots/$(date +%Y-%m-%d) showcase}"
 SHOWCASE_KEYS="ctrl+alt+shift+b"   # Showcase.lua's KEY
 STEP_SECONDS=80                    # longest wait for one step (40 tries of a target)
 PRESS_AGAIN_SECONDS=1.2            # between presses while a target is looked for
