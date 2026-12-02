@@ -41,6 +41,7 @@ fi
 . "$DEV_TOOLS/game_window.sh"
 GAME_FOLDER="${DAYLIGHT_GAME:-/var/mnt/Jeux/Jeux - Installations/World of Warcraft/_forever_}"
 SAVED_VARIABLES="$GAME_FOLDER/WTF/Account/129527646#1/SavedVariables/GamepadReticleCustomizer.lua"
+# The WoW folder is the closest parent folder that holds External/.
 WOW_FOLDER="$(cd "$(dirname "$0")" && while [ ! -d External ] && [ "$PWD" != / ]; do cd ..; done; pwd)"
 OUTPUT_FOLDER="${1:-$WOW_FOLDER/Reports/screenshots/$(date +%Y-%m-%d) reticle customizer}"
 START_KEYS="ctrl+alt+shift+c"          # Debug.lua's START_KEY
