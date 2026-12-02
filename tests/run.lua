@@ -1312,7 +1312,7 @@ test("neutral NPCs: a yellow paw or the neutral shield, gray out of reach like t
     boot({ saved = { neutralNpcIcon = "paw" } })
     game.actions = { [1] = true }
     setTarget({ isPlayer = false, reaction = 4 })
-    expectEqual(drawnLook(), "Interface\\AddOns\\GamepadReticleCustomizer\\Code\\Media\\paw.png")
+    expectEqual(drawnLook(), "Interface\\Cursor\\Attack", "the sword image")
     expectEqual(colorOf(layer().shape), "1.00 0.82 0.00 1.00", "in reach: yellow")
     game.actions = { [1] = false }
     setTarget({ isPlayer = false, reaction = 4 })
@@ -1341,6 +1341,22 @@ test("on a client without those atlases: the game's icon files instead", functio
     expectEqual(drawnLook(), "Interface\\GossipFrame\\GossipGossipIcon")
     setTarget({ isPlayer = true, classFile = "MAGE", reaction = 2, faction = "Alliance" })
     expectEqual(GamepadReticleCustomizer.Reticle.Drawn().icon, "dot", "no faction atlas: the reticle")
+    boot({ noKindAtlases = true, saved = { neutralNpcIcon = "shield" } })
+    setTarget({ isPlayer = false, reaction = 4 })
+    expectEqual(drawnLook(), "Interface\\Cursor\\Attack", "no neutral shield atlas: the sword image")
+end)
+
+test("every icon file of our own that a choice draws is shipped in the addon", function()
+    boot()
+    local prefix = "Interface\\AddOns\\GamepadReticleCustomizer\\"
+    for choice, entry in pairs(GamepadReticleCustomizer.Icons.KIND_ICONS) do
+        if entry.file and entry.file:sub(1, #prefix) == prefix then
+            local path = entry.file:sub(#prefix + 1):gsub("\\", "/")
+            local file = io.open(path, "rb")
+            expectEqual(file ~= nil, true, choice .. ": " .. path .. " shipped")
+            file:close()
+        end
+    end
 end)
 
 test("the player rows are named after the factions, yours first; without a faction, plain words", function()

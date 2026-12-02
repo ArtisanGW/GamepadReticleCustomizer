@@ -12,7 +12,7 @@
 local _, addon = ...
 
 local Reticle = {
-    GRAY = { 0.6, 0.6, 0.6 },   -- a colored white icon (the paw) out of reach
+    GRAY = { 0.6, 0.6, 0.6 },   -- an icon drawn in a color (the paw choice) out of reach
 }
 addon.Reticle = Reticle
 
@@ -125,7 +125,7 @@ function Reticle.Paint(shape, border, look, zoom)
     if look.tinted then
         shape:SetVertexColor(addon.ParseColor(addon.Color("color")))
     elseif look.color then
-        local gray = look.gray and Reticle.GRAY or look.color   -- a white icon drawn in color (the paw)
+        local gray = look.gray and Reticle.GRAY or look.color   -- an icon drawn in a color (the paw choice)
         shape:SetVertexColor(gray[1], gray[2], gray[3], 1)
     else
         shape:SetVertexColor(1, 1, 1, 1)   -- an icon keeps its own colors
