@@ -189,6 +189,7 @@ function addon.UpdateReticle()
         dot:SetAlpha(gameDotAlpha)
         showGameIcon()
         drawn = nil
+        if addon.Range then addon.Range.Watch(nil, nil) end   -- no icon drawn: stop checking reach
         if addon.Preview then addon.Preview.Refresh() end
         return
     end

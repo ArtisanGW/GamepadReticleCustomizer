@@ -1299,6 +1299,15 @@ test("the sword: gray while none of your spells reach the target, in color once 
     expectEqual(layer().shape.desaturated, false, "not a sword: never gray")
 end)
 
+test("Enable off while the sword is drawn stops the reach checks", function()
+    boot({ saved = { enemyNpcIcon = "swords" } })
+    game.actions = { [1] = false }
+    setTarget({ isPlayer = false, reaction = 2 })
+    expectEqual(GamepadReticleCustomizer.Range.watcher:IsShown(), true, "the sword drawn: reach checked")
+    setting("enabled"):SetValue(false)
+    expectEqual(GamepadReticleCustomizer.Range.watcher:IsShown(), false, "nothing drawn: no checks")
+end)
+
 test("neutral NPCs: a yellow paw or the neutral shield, gray out of reach like the sword", function()
     boot({ saved = { neutralNpcIcon = "paw" } })
     game.actions = { [1] = true }
