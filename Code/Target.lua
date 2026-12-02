@@ -47,10 +47,13 @@ function addon.ReticleOnNameplate()
     return false
 end
 
-local function readable(value)
+-- A value the game hides from addons (a secret value) can't be compared or
+-- read: nil, as if unknown. Range.lua uses it too.
+function addon.Readable(value)
     if type(issecretvalue) == "function" and issecretvalue(value) then return nil end
     return value
 end
+local readable = addon.Readable
 
 -- The game's reaction (UnitReaction) as a word: 1 to 3 enemy, 4 neutral, 5 and up friendly.
 local function reactionWord(reaction)
@@ -69,20 +72,40 @@ end
 function addon.TargetInfo()
     local exists = type(UnitExists) == "function" and readable(UnitExists("target")) == true
     if not exists then return { exists = false, isPlayer = false } end
+
     local isPlayer = type(UnitIsPlayer) == "function" and readable(UnitIsPlayer("target")) == true
     local classFile
     if isPlayer and type(UnitClass) == "function" then
         local _, file = UnitClass("target")
         classFile = readable(file)
     end
-    local reaction = type(UnitReaction) == "function" and reactionWord(readable(UnitReaction("target", "player"))) or nil
-    local faction = type(UnitFactionGroup) == "function" and readable((UnitFactionGroup("target"))) or nil
-    local playerFaction = type(UnitFactionGroup) == "function" and readable((UnitFactionGroup("player"))) or nil
+    if type(classFile) ~= "string" then classFile = nil end
+
+    local reaction
+    if type(UnitReaction) == "function" then
+        reaction = reactionWord(readable(UnitReaction("target", "player")))
+    end
+
+    local faction, playerFaction
+    if type(UnitFactionGroup) == "function" then
+        faction = readable((UnitFactionGroup("target")))
+        playerFaction = readable((UnitFactionGroup("player")))
+    end
+    if type(faction) ~= "string" then faction = nil end
+    if type(playerFaction) ~= "string" then playerFaction = nil end
+
     local controlledByPlayer = type(UnitPlayerControlled) == "function" and readable(UnitPlayerControlled("target")) == true
-    return { exists = true, isPlayer = isPlayer, classFile = type(classFile) == "string" and classFile or nil,
-        reaction = reaction, hasNameplate = addon.TargetHasNameplate(), reticleOnNameplate = addon.ReticleOnNameplate(),
-        faction = type(faction) == "string" and faction or nil, controlledByPlayer = controlledByPlayer,
-        otherFaction = type(faction) == "string" and type(playerFaction) == "string" and faction ~= playerFaction }
+    return {
+        exists = true,
+        isPlayer = isPlayer,
+        classFile = classFile,
+        reaction = reaction,
+        hasNameplate = addon.TargetHasNameplate(),
+        reticleOnNameplate = addon.ReticleOnNameplate(),
+        faction = faction,
+        controlledByPlayer = controlledByPlayer,
+        otherFaction = faction ~= nil and playerFaction ~= nil and faction ~= playerFaction,
+    }
 end
 
 -- The setting for a target's kind (addon.TARGET_KINDS), or nil: a player of your
