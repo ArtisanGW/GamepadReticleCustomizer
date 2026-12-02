@@ -78,7 +78,10 @@ end
 -- Your player frame (alpha) and personal nameplate (the game's nameplateShowSelf)
 -- hidden for the tour, and shown again after.
 local function hideYourself()
-    if _G.PlayerFrame then store().showcasePlayerFrameAlpha = PlayerFrame:GetAlpha(); PlayerFrame:SetAlpha(0) end
+    if _G.PlayerFrame then
+        store().showcasePlayerFrameAlpha = PlayerFrame:GetAlpha()
+        PlayerFrame:SetAlpha(0)
+    end
     store().showcaseShowSelf = C_CVar.GetCVar("nameplateShowSelf")
     C_CVar.SetCVar("nameplateShowSelf", "0")
 end

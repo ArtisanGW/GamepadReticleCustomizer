@@ -33,10 +33,24 @@ _G.GamepadReticleCustomizer = addon
 --   iconSize:      the icon's width and height.
 --   borderSize:    how far the border reaches out around either (0: no border).
 --   borderColor:   the border's color, "RRGGBBAA".
-addon.DEFAULTS = { enabled = true, icon = "dot", color = "FFFFFFFF", size = 4, dotSize = 4, shapeSize = 32, friendlyClassStyle = "game", otherClassStyle = "game", iconSize = 32,
-    friendlyPlayerIcon = "none", otherFactionIcon = "none", friendlyNpcIcon = "none", neutralNpcIcon = "none",
+addon.DEFAULTS = {
+    enabled = true,
+    icon = "dot",
+    color = "FFFFFFFF",
+    size = 4,
+    dotSize = 4,
+    shapeSize = 32,
+    friendlyClassStyle = "game",
+    otherClassStyle = "game",
+    iconSize = 32,
+    friendlyPlayerIcon = "none",
+    otherFactionIcon = "none",
+    friendlyNpcIcon = "none",
+    neutralNpcIcon = "none",
     enemyNpcIcon = "none",
-    borderSize = 0, borderColor = "000000FF" }
+    borderSize = 0,
+    borderColor = "000000FF",
+}
 -- The kinds of target, in the settings page's order: { key (its setting), label, tooltip }.
 addon.TARGET_KINDS = {
     { key = "friendlyPlayerIcon", label = "Your faction", tooltip = "Players of your faction.", classStyleKey = "friendlyClassStyle" },
