@@ -1,5 +1,9 @@
 # Gamepad Reticle Customizer
 
+## Unreleased
+
+- Options > AddOns: the settings page is now under Gamepad, with our other gamepad addons, so the list stays short
+
 ## 1.2.0
 
 - The chat command is now /gprc (or /gamepadreticlecustomizer); /grc no longer works

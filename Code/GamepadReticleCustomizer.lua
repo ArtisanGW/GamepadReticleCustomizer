@@ -1,4 +1,4 @@
--- The settings page (Options > AddOns > Gamepad Reticle Customizer), /gprc and
+-- The settings page (Options > AddOns > Gamepad > Gamepad Reticle Customizer), /gprc and
 -- the events. What each setting does is in the other files (SavedSettings.lua
 -- lists them).
 --
@@ -118,7 +118,7 @@ end
 
 function addon.RegisterSettings()
     if not (Settings and Settings.RegisterVerticalLayoutCategory and Settings.RegisterAddOnSetting) then return end
-    local category, layout = Settings.RegisterVerticalLayoutCategory("Gamepad Reticle Customizer")
+    local category, layout = addon.SettingsGroup.Register("Gamepad", "Gamepad Reticle Customizer")
     addon.category = category
     local settings = addon.Settings()
 
@@ -273,7 +273,6 @@ function addon.RegisterSettings()
 
     addon.RelatedAddons.AddButtons(addButton)
 
-    Settings.RegisterAddOnCategory(category)
     addon.Preview.Watch()
 end
 

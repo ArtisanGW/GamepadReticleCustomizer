@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Gamepad Reticle Customizer
-## Notes: Customizes the controller's reticle: its shape, size, color and border, and an icon on a target (a player's class, a sword on enemies that grays out of reach, a raid marker). Settings in Options > AddOns > Gamepad Reticle Customizer, or /gprc.
+## Notes: Customizes the controller's reticle: its shape, size, color and border, and an icon on a target (a player's class, a sword on enemies that grays out of reach, a raid marker). Settings in Options > AddOns > Gamepad > Gamepad Reticle Customizer, or /gprc.
 ## Author: Artisan
 ## Version: @project-version@
 #@debug@
@@ -12,6 +12,7 @@
 ## Category: Gamepad
 ## IconTexture: Interface\AddOns\GamepadReticleCustomizer\Code\Media\icon-64.png
 
+Code/SettingsGroup.lua
 Code/SavedSettings.lua
 Code/Color.lua
 Code/Icons.lua

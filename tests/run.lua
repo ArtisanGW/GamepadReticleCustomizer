@@ -267,7 +267,15 @@ local function boot(options)
             return container
         end,
         CreateColorSwatch = function(_, setting, tooltip) addControl("swatch", setting, { tooltip = tooltip }) end,
-        RegisterAddOnCategory = function(category) game.category = category end,
+        -- SettingsGroup.lua: the page goes under its system's row
+        RegisterVerticalLayoutSubcategory = function(row, name)
+            local category, layout = Settings.RegisterVerticalLayoutCategory(name)
+            category.row = row
+            game.category = category
+            return category, layout
+        end,
+        RegisterInitializer = function() end,
+        RegisterAddOnCategory = function(category) game.settingsRow = category end,
         OpenToCategory = function(id) game.opened = id end,
     }
     _G.CreateSettingsButtonInitializer = function(name, buttonText, onClick, tooltip, addSearchTags)
@@ -332,6 +340,7 @@ local function boot(options)
     _G.GamepadReticleCustomizerDebugDB = options.debugSaved
     _G.GamepadReticleCustomizerPopup = nil
     _G.print = function(text) game.printed[#game.printed + 1] = text end
+    _G.ArtisanSettingsGroups = nil
     local namespace = {}
     for _, fileName in ipairs(tocFiles(options.releaseBuild)) do assert(loadfile(fileName))("GamepadReticleCustomizer", namespace) end
     fire("ADDON_LOADED", "GamepadReticleCustomizer")
@@ -409,6 +418,8 @@ end
 test("its page under Options > AddOns, in order, with the defaults; /gprc opens it", function()
     boot()
     expectEqual(game.category.name, "Gamepad Reticle Customizer")
+    expectEqual(game.category.row.name, "Gamepad", "under the Gamepad row in Options > AddOns")
+    expectEqual(game.settingsRow, game.category.row, "the row is registered")
     expectEqual(controlList(), "checkbox:Enable, slider:Size, swatch:Color, button:(Reset color), slider:Border, "
         .. "swatch:Border color, button:(Reset border color), "
         .. "slider:Icon size, slider:Horde players, slider:Alliance players, slider:Friendly NPCs, slider:Neutral NPCs, slider:Enemy NPCs, button:More looks, button:Camera over shoulder, button:Reticle on your target, button:Map without its hitch",
@@ -1154,7 +1165,7 @@ end)
 test("the release leaves Debug.lua out: ignored by .pkgmeta, and gone from the release .toc", function()
     assert(readFile(".pkgmeta"):find("\n  %- Code/Debug%.lua\n"), ".pkgmeta ignores Debug.lua, alone on its line")
     expectEqual(table.concat(tocFiles(true), ","),
-        "Code/SavedSettings.lua,Code/Color.lua,Code/Icons.lua,Code/Target.lua,Code/Range.lua,Code/Reticle.lua,Code/PickerSticks.lua,Code/Popup.lua,Code/Preview.lua,Code/RelatedAddons.lua,Code/GamepadReticleCustomizer.lua")
+        "Code/SettingsGroup.lua,Code/SavedSettings.lua,Code/Color.lua,Code/Icons.lua,Code/Target.lua,Code/Range.lua,Code/Reticle.lua,Code/PickerSticks.lua,Code/Popup.lua,Code/Preview.lua,Code/RelatedAddons.lua,Code/GamepadReticleCustomizer.lua")
     expectEqual(tocFiles()[#tocFiles()], "Code/Debug.lua", "the repo's .toc loads it last")
 end)
 
