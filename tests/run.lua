@@ -1308,15 +1308,20 @@ test("Enable off while the sword is drawn stops the reach checks", function()
     expectEqual(GamepadReticleCustomizer.Range.watcher:IsShown(), false, "nothing drawn: no checks")
 end)
 
-test("neutral NPCs: a yellow paw or the neutral shield, gray out of reach like the sword", function()
-    boot({ saved = { neutralNpcIcon = "paw" } })
+test("a saved Paw choice (gone) loads as the sword, with no error", function()
+    local succeeded, message = pcall(boot, { saved = { neutralNpcIcon = "paw" } })
+    expectEqual(succeeded, true, tostring(message))
+    expectEqual(GamepadReticleCustomizerDB.neutralNpcIcon, "swords", "saved as the sword")
+    local swordIndex = GamepadReticleCustomizer.ChoiceIndex(GamepadReticleCustomizer.Icons.TargetList("neutralNpcIcon"), "swords")
+    expectEqual(GamepadReticleCustomizer.choices.neutralNpcIcon, swordIndex, "the slider on Sword")
     game.actions = { [1] = true }
     setTarget({ isPlayer = false, reaction = 4 })
-    expectEqual(drawnLook(), "Interface\\Cursor\\Attack", "the sword image")
-    expectEqual(colorOf(layer().shape), "1.00 0.82 0.00 1.00", "in reach: yellow")
-    game.actions = { [1] = false }
-    setTarget({ isPlayer = false, reaction = 4 })
-    expectEqual(colorOf(layer().shape), "0.60 0.60 0.60 1.00", "out of reach: gray")
+    expectEqual(drawnLook(), "Interface\\Cursor\\Attack", "the sword drawn")
+    local labels = table.concat(choiceLabels("Neutral NPCs"), ",")
+    expectEqual(labels:find("Paw", 1, true), nil, "no Paw choice offered: " .. labels)
+end)
+
+test("neutral NPCs: the neutral shield, gray out of reach like the sword", function()
     boot({ saved = { neutralNpcIcon = "shield" } })
     game.actions = { [1] = false }
     setTarget({ isPlayer = false, reaction = 4 })

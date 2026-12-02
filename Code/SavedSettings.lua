@@ -119,6 +119,10 @@ function addon.Settings()
         end
         settings.targetIcon = nil
     end
+    -- The Paw choice is gone: the sword in its place.
+    for _, kind in ipairs(addon.TARGET_KINDS) do
+        if settings[kind.key] == "paw" then settings[kind.key] = "swords" end
+    end
     for key, defaultValue in pairs(addon.DEFAULTS) do
         if settings[key] == nil then settings[key] = defaultValue end
     end

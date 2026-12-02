@@ -11,9 +11,7 @@
 -- when the addon is switched off. Nothing here is protected, so it works in combat.
 local _, addon = ...
 
-local Reticle = {
-    GRAY = { 0.6, 0.6, 0.6 },   -- an icon drawn in a color (the paw choice) out of reach
-}
+local Reticle = {}
 addon.Reticle = Reticle
 
 local layer          -- our frame: layer.shape, layer.border
@@ -53,7 +51,7 @@ function Reticle.GameDotAlpha() return gameDotAlpha end
 -- with their nameplates off, as by default, or one off screen) keeps the reticle:
 -- the icon follows what your nameplate settings show. So does a reticle left in
 -- the middle of the screen, where the game puts it: an icon there would mark
--- nothing. { icon, texture or atlas, size, tinted, color (an icon drawn in color), gray }.
+-- nothing. { icon, texture or atlas, size, tinted, gray }.
 function Reticle.Choose(settings, target)
     local kindKey = addon.TargetKindKey(target)
     local choice = kindKey and settings[kindKey] or "none"
@@ -62,7 +60,7 @@ function Reticle.Choose(settings, target)
         if look then
             local iconSize = addon.Clamp(settings.iconSize, addon.SIZE_MIN, addon.SIZE_MAX, addon.DEFAULTS.iconSize)
             return { icon = choice, atlas = look.atlas, texture = look.texture, texCoord = look.texCoord,
-                cursorUnit = look.cursorUnit, size = iconSize, tinted = false, color = look.color,
+                cursorUnit = look.cursorUnit, size = iconSize, tinted = false,
                 gray = addon.Range and addon.Range.IconGray(choice) or false }   -- Range.lua
         end
     end
@@ -124,9 +122,6 @@ function Reticle.Paint(shape, border, look, zoom)
     shape:SetSize(look.size * zoom, look.size * zoom)
     if look.tinted then
         shape:SetVertexColor(addon.ParseColor(addon.Color("color")))
-    elseif look.color then
-        local gray = look.gray and Reticle.GRAY or look.color   -- an icon drawn in a color (the paw choice)
-        shape:SetVertexColor(gray[1], gray[2], gray[3], 1)
     else
         shape:SetVertexColor(1, 1, 1, 1)   -- an icon keeps its own colors
     end

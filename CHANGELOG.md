@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Options > AddOns: the settings page is now under Gamepad, with our other gamepad addons, so the list stays short
+- Neutral NPCs: the paw is gone; if you picked it, you now get the sword
 
 ## 1.2.0
 

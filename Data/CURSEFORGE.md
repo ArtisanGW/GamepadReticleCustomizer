@@ -30,11 +30,11 @@ It starts as the game's own dot, so nothing changes until you choose.
 A choice for each kind of target, each starting at None (the reticle stays):
 - **Horde and Alliance players** (yours first): their faction badge or their class icon, each faction with its own class icon style, so friend and foe are easy to tell apart
 - **Friendly NPCs**: their job, with the game's own icon (vendor, trainer, quest, flight master…)
-- **Neutral NPCs**: the game's gray dots, a yellow paw, the game's neutral, Alliance or Horde shield, its PvP badge, a sword or the War Mode swords
+- **Neutral NPCs**: the game's gray dots, the game's neutral, Alliance or Horde shield, its PvP badge, a sword or the War Mode swords
 - **Enemy NPCs**: a sword, the game's attack cursor, or the War Mode swords
 - Any of them: a raid marker or one of the game's icons
 
-The sword, the paw, the shields, the PvP badge and the War Mode swords are gray while none of your action bar spells can reach the target, and in color once one can.
+The sword, the shields, the PvP badge and the War Mode swords are gray while none of your action bar spells can reach the target, and in color once one can.
 
 Icons show while the reticle sits on your target's nameplate. The game keeps the reticle in the middle of the screen, so use [Gamepad Reticle On Target](https://www.curseforge.com/projects/1819101) to put it there.
 
