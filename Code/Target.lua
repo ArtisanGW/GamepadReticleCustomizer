@@ -48,7 +48,7 @@ function addon.ReticleOnNameplate()
 end
 
 -- A value the game hides from addons (a secret value) can't be compared or
--- read: nil, as if unknown. Range.lua uses it too.
+-- read: nil, as if unknown. Range.lua and QuestIcons.lua use it too.
 function addon.Readable(value)
     if type(issecretvalue) == "function" and issecretvalue(value) then return nil end
     return value

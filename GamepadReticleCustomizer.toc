@@ -18,6 +18,8 @@ Code/Color.lua
 Code/Icons.lua
 Code/Target.lua
 Code/Range.lua
+Code/ObjectIcons.lua
+Code/QuestIcons.lua
 Code/Reticle.lua
 Code/PickerSticks.lua
 Code/Popup.lua
