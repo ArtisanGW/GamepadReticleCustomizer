@@ -39,7 +39,7 @@ if [ -z "${DEV_TOOLS:-}" ]; then
 fi
 # shellcheck source=/dev/null
 . "$DEV_TOOLS/game_window.sh"
-GAME_FOLDER="${DAYLIGHT_GAME:-/var/mnt/Jeux/Jeux - Installations/World of Warcraft/_forever_}"
+GAME_FOLDER="${WOW_GAME_DIR:-/var/mnt/Jeux/Jeux - Installations/World of Warcraft/_forever_}"
 SAVED_VARIABLES="$GAME_FOLDER/WTF/Account/129527646#1/SavedVariables/GamepadReticleCustomizer.lua"
 # The WoW folder is the closest parent folder that holds External/.
 WOW_FOLDER="$(cd "$(dirname "$0")" && while [ ! -d External ] && [ "$PWD" != / ]; do cd ..; done; pwd)"
