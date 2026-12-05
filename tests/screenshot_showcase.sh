@@ -21,8 +21,8 @@ SCRIPT_FOLDER="$(cd "$(dirname "$0")" && pwd)"
 if [ -z "${DEV_TOOLS:-}" ]; then
     # DevTools (WoWDevHelpers): the first folder up from here that holds it.
     DEV_TOOLS="$SCRIPT_FOLDER"
-    while [ "$DEV_TOOLS" != / ] && [ ! -f "$DEV_TOOLS/DevTools/game_window.sh" ]; do DEV_TOOLS="$(dirname "$DEV_TOOLS")"; done
-    DEV_TOOLS="$DEV_TOOLS/DevTools"
+    while [ "$DEV_TOOLS" != / ] && [ ! -f "$DEV_TOOLS/Development/DevTools/game_window.sh" ]; do DEV_TOOLS="$(dirname "$DEV_TOOLS")"; done
+    DEV_TOOLS="$DEV_TOOLS/Development/DevTools"
 fi
 # shellcheck source=/dev/null
 . "$DEV_TOOLS/game_window.sh"

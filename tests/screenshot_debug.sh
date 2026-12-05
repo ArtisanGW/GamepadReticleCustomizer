@@ -34,8 +34,8 @@ SCRIPT_FOLDER="$(cd "$(dirname "$0")" && pwd)"
 if [ -z "${DEV_TOOLS:-}" ]; then
     # DevTools (WoWDevHelpers): the first folder up from here that holds it.
     DEV_TOOLS="$SCRIPT_FOLDER"
-    while [ "$DEV_TOOLS" != / ] && [ ! -f "$DEV_TOOLS/DevTools/game_window.sh" ]; do DEV_TOOLS="$(dirname "$DEV_TOOLS")"; done
-    DEV_TOOLS="$DEV_TOOLS/DevTools"
+    while [ "$DEV_TOOLS" != / ] && [ ! -f "$DEV_TOOLS/Development/DevTools/game_window.sh" ]; do DEV_TOOLS="$(dirname "$DEV_TOOLS")"; done
+    DEV_TOOLS="$DEV_TOOLS/Development/DevTools"
 fi
 # shellcheck source=/dev/null
 . "$DEV_TOOLS/game_window.sh"
@@ -43,7 +43,7 @@ GAME_FOLDER="${WOW_GAME_DIR:-/var/mnt/Jeux/Jeux - Installations/World of Warcraf
 SAVED_VARIABLES="$GAME_FOLDER/WTF/Account/129527646#1/SavedVariables/GamepadReticleCustomizer.lua"
 # The WoW folder is the closest parent folder that holds ThirdParty/.
 WOW_FOLDER="$(cd "$(dirname "$0")" && while [ ! -d ThirdParty ] && [ "$PWD" != / ]; do cd ..; done; pwd)"
-OUTPUT_FOLDER="${1:-$WOW_FOLDER/Reports/screenshots/$(date +%Y-%m-%d) reticle customizer}"
+OUTPUT_FOLDER="${1:-$WOW_FOLDER/Development/Reports/screenshots/$(date +%Y-%m-%d) reticle customizer}"
 START_KEYS="ctrl+alt+shift+c"          # Debug.lua's START_KEY
 TARGET_KEYS="ctrl+alt+shift+y"         # Debug.lua's TARGET_KEY
 TARGET_ENEMY_KEYS="ctrl+alt+shift+z"   # Debug.lua's TARGET_ENEMY_KEY
