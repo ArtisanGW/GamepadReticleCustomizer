@@ -26,8 +26,8 @@ if [ -z "${DEV_TOOLS:-}" ]; then
 fi
 # shellcheck source=/dev/null
 . "$DEV_TOOLS/game_window.sh"
-# The WoW folder is the closest parent folder that holds External/.
-WOW_FOLDER="$(cd "$(dirname "$0")" && while [ ! -d External ] && [ "$PWD" != / ]; do cd ..; done; pwd)"
+# The WoW folder is the closest parent folder that holds ThirdParty/.
+WOW_FOLDER="$(cd "$(dirname "$0")" && while [ ! -d ThirdParty ] && [ "$PWD" != / ]; do cd ..; done; pwd)"
 OUTPUT_FOLDER="${1:-$WOW_FOLDER/Screenshots/$(date +%Y-%m-%d) showcase}"
 SHOWCASE_KEYS="ctrl+alt+shift+b"   # Showcase.lua's KEY
 STEP_SECONDS=80                    # longest wait for one step (40 tries of a target)
